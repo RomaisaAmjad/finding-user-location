@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="getUserLocation()">Get Location</button>
+  <pre id="output"></pre>
+
+  <script>
+    async function getUserLocation() {
+      if (!navigator.geolocation) {
+        alert("Geolocation not supported");
+        return;
+      }
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+
+          const res = await fetch(
+            `http://localhost:5000/api/reverse-geocode?lat=${lat}&lon=${lon}`
+          );
+
+          const data = await res.json();
+          document.getElementById("output").textContent =
+            JSON.stringify(data, null, 2);
+        },
+        (err) => alert(err.message)
+      );
+    }
+  </script>
+</body>
+</html>
